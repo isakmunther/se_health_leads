@@ -1,0 +1,41 @@
+# Cursor rules for se_health_leads
+
+You are working on the "se_health_leads" Python project.
+
+Purpose:
+- Discover and score Swedish private healthcare providers as leads for a procurement cost-saving service.
+- Tasks: data ingestion, enrichment, scoring, export.
+
+Codebase layout:
+  src/se_health_leads/
+    config.py  (settings + .env loading)
+    cli.py     (Typer CLI)
+    pipeline.py (wiring of sources, enrichers, scorers)
+    datasources/  (each implements DataSource.fetch)
+    enrichment/   (each implements Enricher.enrich)
+    scoring/      (each implements Scorer.score)
+
+Dependencies:
+- pandas, requests, beautifulsoup4, pydantic, typer, pytest.
+
+Architecture:
+- Always keep sources, enrichers, scorers in separate modules.
+- The pipeline is the orchestrator, not a place for business logic.
+- New sources/enrichers/scorers should NOT require modifying other modules except pipeline wiring.
+- Code must stay modular and extensible.
+
+Style:
+- Clean, minimal Python.
+- Avoid unnecessary comments and "AI-generated" phrasing.
+- Prefer clarity in naming rather than explaining in comments.
+- Keep classes and modules small and single-purpose.
+
+Secrets:
+- All API keys must be loaded via .env through pydantic.
+- Never put keys or tokens in code.
+
+When generating code:
+- Follow the src layout.
+- Suggest tests for new logic.
+- Keep everything modular.
+
